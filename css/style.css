@@ -1,0 +1,458 @@
+/*
+   1. VARIÁVEIS E ESTILOS
+*/
+:root {
+    --bg-dark: #0d1210;
+    --bg-wood: #070a08;
+    --paper-bg: #f2ebd9;
+    --paper-border: #d8cbb5;
+    --text-dark: #2b261f;
+    --text-muted: #6e6557;
+    --accent-gold: #c59b27;
+    --accent-gold-hover: #e0b338;
+    --border-gold: rgba(197, 155, 39, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+body.mythos-body {
+    background-color: var(--bg-dark);
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+   2. CABEÇALHO E NAVEGAÇÃO
+*/
+.mythos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border-gold);
+    background-color: rgba(7, 10, 8, 0.8);
+}
+
+.logo-container {
+    text-align: center;
+}
+
+.logo-container h1 {
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    color: var(--accent-gold);
+    margin-bottom: 2px;
+}
+
+.logo-container span {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+.top-nav a {
+    color: #a3b3a9;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.top-nav a:hover {
+    color: var(--accent-gold);
+}
+
+/*
+   3. HERO & ÍNDICE (DESKTOP)
+*/
+.mythos-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    width: 100%;
+}
+
+.hero-title-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.subtitle-tag {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+}
+
+.hero-title-area h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin: 8px 0;
+}
+
+.hero-title-area p {
+    color: #8a9a90;
+    font-size: 1rem;
+}
+
+/* Barra de Filtros */
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(20, 28, 24, 0.6);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #a3b3a9;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background-color: rgba(197, 155, 39, 0.1);
+}
+
+.search-box input {
+    background-color: #070a08;
+    border: 1px solid var(--border-gold);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/*
+   4. O LIVRO ABERTO
+*/
+.book-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.open-book {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    background-color: var(--paper-bg);
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--paper-border);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efeito de lombada central do livro */
+.open-book::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(to right, rgba(0,0,0,0.25), rgba(0,0,0,0.05), rgba(0,0,0,0.25));
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.book-page {
+    flex: 1;
+    padding: 40px;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.left-page {
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.creature-illustration img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin: 15px 0;
+}
+
+.creature-info h3 {
+    font-size: 1.8rem;
+    color: #1a1612;
+    text-align: center;
+}
+
+.creature-sub {
+    display: block;
+    text-align: center;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.creature-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #8c7a6b;
+    border-top: 1px solid #dcd1be;
+    border-bottom: 1px solid #dcd1be;
+    padding: 6px 0;
+    margin-bottom: 15px;
+}
+
+.creature-info p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #3d352b;
+    margin-bottom: 20px;
+}
+
+.btn-desvendar {
+    display: inline-block;
+    color: #8c6811;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-align: center;
+    width: 100%;
+    transition: color 0.3s ease;
+}
+
+.btn-desvendar:hover {
+    color: #5c4308;
+}
+
+.page-number {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 15px;
+}
+
+/*
+   5. PAGINAÇÃO E RODAPÉ
+*/
+.pagination-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-nav-btn {
+    background: transparent;
+    border: 1px solid var(--border-gold);
+    color: var(--accent-gold);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.footer-brand {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+
+/*
+   6.CELULAR E TABLET
+*/
+
+/*Tablet*/
+@media screen and (max-width: 1024px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-categories {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+}
+
+/*Celular*/
+@media screen and (max-width: 600px) {
+    
+    .mythos-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .top-nav {
+        display: flex;
+        gap: 10px;
+    }
+
+    .top-nav a {
+        margin: 0;
+        font-size: 0.8rem;
+    }
+
+    /* Adaptação do Livro Aberto para Coluna Única no Celular */
+    .open-book {
+        flex-direction: column;
+        border-radius: 8px;
+    }
+
+    /* Esconde a lombada central no celular */
+    .open-book::before {
+        display: none;
+    }
+
+    .left-page {
+        border-right: none;
+        border-bottom: 2px dashed #d8cbb5;
+    }
+
+    .book-page {
+        padding: 25px 18px;
+    }
+
+    .hero-title-area h2 {
+        font-size: 1.6rem;
+    }
+
+    .creature-illustration img {
+        height: 180px;
+    }
+
+    .pagination-controls {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+/*catálogo e detalhes*/
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.catalog-card {
+    background-color: var(--paper-bg);
+    color: var(--text-dark);
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px solid var(--paper-border);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.catalog-card h3 {
+    font-size: 1.5rem;
+    color: #1a1612;
+    margin-top: 10px;
+}
+
+/* Tabela de Atributos em Detalhes */
+.details-table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.details-table th, .details-table td {
+    padding: 6px 0;
+    border-bottom: 1px dashed #dcd1be;
+    text-align: left;
+}
+
+.details-table th {
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.details-table td {
+    color: #1a1612;
+    font-weight: bold;
+}
+
+.sources-box {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 15px;
+    font-size: 0.8rem;
+}
+
+.sources-box h4 {
+    color: #8c6811;
+    margin-bottom: 5px;
+}
+
+.sources-box ul {
+    padding-left: 18px;
+    color: #3d352b;
+}
+
+body,
+body.mitos-body,
+body.mythos-body {
+    background-color: #0e110f;
+    color: #f2ebd9;
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+.catalog-card {
+    background-color: #f2ebd9;
+    color: #1c1915;
+}
+
+.back-link-wrap {
+    margin-top: 24px;
+    text-align: center;
+}
+
+a.btn-voltar,
+a.btn-voltar:link,
+a.btn-voltar:visited {
+    display: inline-block;
+    color: #b5891d;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+a.btn-voltar:hover {
+    color: #8c6610;
+    text-decoration: underline;
+    transform: translateX(-3px);
+}
